@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Distributed Job Scheduler</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Distributed Job Scheduler</h1>
+        <p>Queues, workers, retries, logs, and dead-letter recovery.</p>
+      </div>
+      <button id="refreshBtn">Refresh</button>
+    </header>
+
+    <main>
+      <section class="panel" id="authPanel">
+        <h2>Sign in</h2>
+        <div class="grid two">
+          <label>Email<input id="email" value="admin@example.com" /></label>
+          <label>Password<input id="password" type="password" value="password123" /></label>
+          <label>Organization<input id="organization" value="Demo Org" /></label>
+          <div class="actions">
+            <button id="loginBtn">Login</button>
+            <button id="registerBtn">Register</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="grid two">
+        <div class="panel">
+          <h2>Create project</h2>
+          <label>Name<input id="projectName" placeholder="Payments" /></label>
+          <label>Description<input id="projectDesc" placeholder="Background work for payments" /></label>
+          <button id="createProjectBtn">Create project</button>
+        </div>
+
+        <div class="panel">
+          <h2>Create queue</h2>
+          <label>Project<select id="queueProject"></select></label>
+          <label>Name<input id="queueName" placeholder="invoices" /></label>
+          <div class="grid two compact">
+            <label>Priority<input id="queuePriority" type="number" value="10" /></label>
+            <label>Concurrency<input id="queueConcurrency" type="number" value="2" min="1" /></label>
+          </div>
+          <label>Retry policy<select id="retryPolicy"></select></label>
+          <button id="createQueueBtn">Create queue</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Submit job</h2>
+        <div class="grid three">
+          <label>Queue<select id="jobQueue"></select></label>
+          <label>Type
+            <select id="jobType">
+              <option>echo</option>
+              <option>sleep</option>
+              <option>fail</option>
+              <option>fail_n_times</option>
+            </select>
+          </label>
+          <label>Schedule
+            <select id="scheduleType">
+              <option value="immediate">Immediate</option>
+              <option value="delayed">Delayed</option>
+              <option value="scheduled">Scheduled ISO time</option>
+              <option value="cron">Recurring cron</option>
+            </select>
+          </label>
+          <label>Delay seconds<input id="delaySeconds" type="number" value="5" /></label>
+          <label>Run at<input id="runAt" placeholder="2026-07-04T12:30:00Z" /></label>
+          <label>Cron<input id="cronExpr" placeholder="*/5 * * * *" /></label>
+        </div>
+        <label>Payload JSON<textarea id="payload">{"message":"hello","seconds":1,"fail_until_attempt":1}</textarea></label>
+        <button id="createJobBtn">Submit job</button>
+      </section>
+
+      <section class="grid two">
+        <div class="panel">
+          <h2>Queues</h2>
+          <div id="queues"></div>
+        </div>
+        <div class="panel">
+          <h2>Workers</h2>
+          <div id="workers"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Jobs</h2>
+        <div class="toolbar">
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>queued</option>
+            <option>scheduled</option>
+            <option>claimed</option>
+            <option>running</option>
+            <option>completed</option>
+            <option>failed</option>
+            <option>dead</option>
+          </select>
+        </div>
+        <div id="jobs"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Job detail</h2>
+        <pre id="jobDetail">Select a job to inspect executions and logs.</pre>
+      </section>
+    </main>
+
+    <div id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
